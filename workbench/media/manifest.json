@@ -1,0 +1,194 @@
+{
+  "M011": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M011-16x9-poster.png",
+        "video": "./media/M011-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M011-9x16-poster.png",
+        "video": "./media/M011-9x16.mp4"
+      }
+    }
+  },
+  "M083": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M083-16x9-poster.png",
+        "video": "./media/M083-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M083-9x16-poster.png",
+        "video": "./media/M083-9x16.mp4"
+      }
+    }
+  },
+  "M001": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M001-16x9-poster.png",
+        "video": "./media/M001-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M001-9x16-poster.png",
+        "video": "./media/M001-9x16.mp4"
+      }
+    }
+  },
+  "M002": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M002-16x9-poster.png",
+        "video": "./media/M002-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M002-9x16-poster.png",
+        "video": "./media/M002-9x16.mp4"
+      }
+    }
+  },
+  "M009": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M009-16x9-poster.png",
+        "video": "./media/M009-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M009-9x16-poster.png",
+        "video": "./media/M009-9x16.mp4"
+      }
+    }
+  },
+  "M013": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M013-16x9-poster.png",
+        "video": "./media/M013-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M013-9x16-poster.png",
+        "video": "./media/M013-9x16.mp4"
+      }
+    }
+  },
+  "M047": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M047-16x9-poster.png",
+        "video": "./media/M047-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M047-9x16-poster.png",
+        "video": "./media/M047-9x16.mp4"
+      }
+    }
+  },
+  "M101": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M101-16x9-poster.png",
+        "video": "./media/M101-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M101-9x16-poster.png",
+        "video": "./media/M101-9x16.mp4"
+      }
+    }
+  },
+  "M102": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M102-16x9-poster.png",
+        "video": "./media/M102-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M102-9x16-poster.png",
+        "video": "./media/M102-9x16.mp4"
+      }
+    }
+  },
+  "M103": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M103-16x9-poster.png",
+        "video": "./media/M103-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M103-9x16-poster.png",
+        "video": "./media/M103-9x16.mp4"
+      }
+    }
+  },
+  "M104": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M104-16x9-poster.png",
+        "video": "./media/M104-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M104-9x16-poster.png",
+        "video": "./media/M104-9x16.mp4"
+      }
+    }
+  },
+  "M105": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M105-16x9-poster.png",
+        "video": "./media/M105-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M105-9x16-poster.png",
+        "video": "./media/M105-9x16.mp4"
+      }
+    }
+  },
+  "M106": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M106-16x9-poster.png",
+        "video": "./media/M106-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M106-9x16-poster.png",
+        "video": "./media/M106-9x16.mp4"
+      }
+    }
+  },
+  "M107": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M107-16x9-poster.png",
+        "video": "./media/M107-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M107-9x16-poster.png",
+        "video": "./media/M107-9x16.mp4"
+      }
+    }
+  },
+  "M108": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M108-16x9-poster.png",
+        "video": "./media/M108-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M108-9x16-poster.png",
+        "video": "./media/M108-9x16.mp4"
+      }
+    }
+  },
+  "M109": {
+    "aspects": {
+      "16x9": {
+        "poster": "./media/M109-16x9-poster.png",
+        "video": "./media/M109-16x9.mp4"
+      },
+      "9x16": {
+        "poster": "./media/M109-9x16-poster.png",
+        "video": "./media/M109-9x16.mp4"
+      }
+    }
+  }
+}

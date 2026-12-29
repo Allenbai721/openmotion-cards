@@ -1,0 +1,37 @@
+{
+  "fps": {
+    "default": 60,
+    "supported": [30, 60]
+  },
+  "beats": {
+    "anticipate": 0.15,
+    "hero": 0.4,
+    "hold": 0.3,
+    "exit": 0.15
+  },
+  "staggerFrames30": {
+    "glyph": 2,
+    "word": 3,
+    "line": 4,
+    "card": 5
+  },
+  "aspects": {
+    "16x9": {
+      "width": 1920,
+      "height": 1080,
+      "safeRatio": 0.08
+    },
+    "9x16": {
+      "width": 1080,
+      "height": 1920,
+      "safeInset": {
+        "top": 180,
+        "bottom": 340,
+        "left": 64,
+        "right": 160
+      }
+    }
+  },
+  "qaCheckpoints": [0, 0.2, 0.5, 0.85, 1],
+  "qaCriticCheckpoints": [0, 0.12, 0.25, 0.38, 0.52, 0.68, 0.85, 1]
+}

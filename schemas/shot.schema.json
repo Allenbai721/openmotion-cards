@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenMotionShotContract",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "zhName",
+    "enName",
+    "category",
+    "categoryDir",
+    "tier",
+    "batch",
+    "engine",
+    "status",
+    "durationFrames",
+    "durationLabel",
+    "fps",
+    "easingToken",
+    "curveRaw",
+    "visualSoul",
+    "implementationSpec",
+    "layers",
+    "props",
+    "antiSlopChecked",
+    "qaScore"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^M[0-9]{3,}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "zhName": { "type": "string", "minLength": 1 },
+    "enName": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "categoryDir": {
+      "type": "string",
+      "enum": [
+        "camera",
+        "typography",
+        "ui-spring",
+        "depth",
+        "lighting",
+        "rhythm",
+        "dataviz",
+        "generative",
+        "product-demo",
+        "openers"
+      ]
+    },
+    "tier": { "type": "string", "enum": ["S", "A", "B"] },
+    "batch": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "engine": {
+      "type": "string",
+      "enum": ["Remotion", "GSAP", "Canvas", "CSS/Spring", "Shotcraft"]
+    },
+    "status": { "type": "string", "enum": ["shipped", "planned"] },
+    "durationFrames": { "type": "integer", "minimum": 8, "maximum": 720 },
+    "durationLabel": { "type": "string" },
+    "fps": { "type": "integer", "enum": [30, 60] },
+    "easingToken": {
+      "type": "string",
+      "enum": [
+        "editorial",
+        "snappy",
+        "apple",
+        "jelly",
+        "whip",
+        "anticipation",
+        "backout",
+        "cinema",
+        "settle",
+        "exit"
+      ]
+    },
+    "curveRaw": { "type": "string" },
+    "visualSoul": { "type": "string" },
+    "implementationSpec": { "type": "string" },
+    "sourcePath": { "type": ["string", "null"] },
+    "aspects": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["16x9", "9x16"] }
+    },
+    "supportsTransparent": { "type": "boolean" },
+    "layers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "defaultValue"]
+      }
+    },
+    "moodTags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "avoidWhen": { "type": "string" },
+    "antiSlopChecked": { "type": "boolean" },
+    "qaScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "impactBeatSec": { "type": "number", "minimum": 0 },
+    "criticReview": {
+      "type": "object",
+      "required": ["style", "craft", "motion", "typography", "detail", "audio", "tech", "total"],
+      "properties": {
+        "style": { "type": "number", "minimum": 0, "maximum": 10 },
+        "craft": { "type": "number", "minimum": 0, "maximum": 10 },
+        "motion": { "type": "number", "minimum": 0, "maximum": 10 },
+        "typography": { "type": "number", "minimum": 0, "maximum": 10 },
+        "detail": { "type": "number", "minimum": 0, "maximum": 10 },
+        "audio": { "type": "number", "minimum": 0, "maximum": 10 },
+        "tech": { "type": "number", "minimum": 0, "maximum": 10 },
+        "total": { "type": "number", "minimum": 0, "maximum": 70 }
+      }
+    }
+  }
+}

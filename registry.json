@@ -1,0 +1,5003 @@
+{
+  "name": "openmotion-cards",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-29",
+  "stats": {
+    "total": 106,
+    "shipped": 13,
+    "planned": 93,
+    "tiers": {
+      "S": 31,
+      "A": 45,
+      "B": 30
+    },
+    "batches": 22
+  },
+  "shots": [
+    {
+      "id": "M001",
+      "slug": "dolly-zoom",
+      "zhName": "希区柯克变焦",
+      "enName": "Dolly Zoom (Vertigo)",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "S",
+      "batch": 1,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 126,
+      "durationLabel": "126f / 4.2s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "前景主体尺寸锁死，背景透视急速拉伸或压缩，制造瞬间戏剧张力。",
+      "implementationSpec": "主体scale与背景perspective/camera FOV反向同步插值；叠微弱边缘暗角与景深渐变。",
+      "sourcePath": "shots/camera/M001-dolly-zoom/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "暗影电影径向呼吸底场与背景隔离微尘",
+        "一点透视空间放射梁线与指数深度门廊",
+        "定焦拉清（Rack-Focus Pull）与暗角收束",
+        "前景 1.000× 绝对锁死悬浮碑面与双层柔影",
+        "中轴裂门遮罩收束退场"
+      ],
+      "props": [
+        {
+          "name": "kicker",
+          "type": "string",
+          "defaultValue": "视觉锚点"
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "defaultValue": "任凭万象退潮\n主角岿然不动"
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "把全部视线，锁在真正重要的一句话上。"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "obsidian-studio"
+        }
+      ],
+      "moodTags": [
+        "电影感",
+        "开场钩子",
+        "强张力"
+      ],
+      "avoidWhen": "信息密度极高的多栏表格页",
+      "antiSlopChecked": true,
+      "qaScore": 96
+    },
+    {
+      "id": "M002",
+      "slug": "whip-pan-blur",
+      "zhName": "急速甩镜转场",
+      "enName": "Whip Pan Blur",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "S",
+      "batch": 1,
+      "engine": "Remotion",
+      "status": "shipped",
+      "durationFrames": 108,
+      "durationLabel": "108f / 3.6s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "cubic-bezier(0.87, 0, 0.13, 1)",
+      "visualSoul": "模拟真实高速横甩摄影机，在峰值速度触发强方向性模糊完成无痕换景。",
+      "implementationSpec": "前半程加速冲出+后半程反向冲入，峰值8f叠加水平motion blur与轻微缩放回弹。",
+      "sourcePath": "shots/camera/M002-whip-pan-blur/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "亮场暖纸左对齐杂志页（蓄力回拉 + 爆发左甩）",
+        "多子帧真实光学快门模糊（TrueShutterBlur 8 子帧）",
+        "暗场黑曜石居中舞台（刹停微震 + 先稳后读）",
+        "基线遮罩标题落座与 1.2s 零像素锁死",
+        "同向二次加速甩出交接"
+      ],
+      "props": [
+        {
+          "name": "fromKicker",
+          "type": "string",
+          "defaultValue": "上半场 · 全局洞察"
+        },
+        {
+          "name": "fromTitle",
+          "type": "string",
+          "defaultValue": "先看清复杂的全貌"
+        },
+        {
+          "name": "toKicker",
+          "type": "string",
+          "defaultValue": "下半场 · 精准决断"
+        },
+        {
+          "name": "toTitle",
+          "type": "string",
+          "defaultValue": "再一击命中核心"
+        }
+      ],
+      "moodTags": [
+        "转场",
+        "高燃节奏",
+        "前后对比"
+      ],
+      "avoidWhen": "需要极慢舒缓情绪的纪录片结尾",
+      "antiSlopChecked": true,
+      "qaScore": 95
+    },
+    {
+      "id": "M003",
+      "slug": "infinite-zoom-portal",
+      "zhName": "无限穿透穿梭",
+      "enName": "Infinite Zoom Portal",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "A",
+      "batch": 6,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "visualSoul": "穿过当前画面内的窗口/字母孔洞，无缝进入下一个场景宇宙。",
+      "implementationSpec": "指数级scale插值(指数曲线避免前快后慢)；孔洞边缘加羽化遮罩与下一镜预先放大淡入。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M004",
+      "slug": "match-cut-morph",
+      "zhName": "匹配剪辑变形",
+      "enName": "Match Cut Morph",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "A",
+      "batch": 6,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "24f / 0.8s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "visualSoul": "将上一镜的圆形/卡片几何无缝锚定为下一镜的主轮廓，实现叙事跳跃。",
+      "implementationSpec": "统一Anchor锚点坐标与宽高比过渡，中段插值borderRadius与背景色，避免双重残影。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M005",
+      "slug": "luma-matte-wipe",
+      "zhName": "遮罩擦除推拉",
+      "enName": "Luma Matte Wipe",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "A",
+      "batch": 6,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "20f / 0.67s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "高反差软边斜向遮罩扫过屏幕，同时带动新场景做轻微逆向位移。",
+      "implementationSpec": "clip-path多边形软羽化配合内层内容±6%视差滑动，避免生硬切幕。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M006",
+      "slug": "orbital-arc-push-in",
+      "zhName": "轨道环绕推镜",
+      "enName": "Orbital Arc Push-In",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "A",
+      "batch": 6,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "60f / 2.0s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "visualSoul": "相机沿弧线微绕主体并缓慢推进，为静态海报/产品卡片注入电影感。",
+      "implementationSpec": "rotateY从-8°到+4°耦合translateZ推进，光线高光随角度反向扫过表面。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M007",
+      "slug": "freefall-dive-cut",
+      "zhName": "坠落失重俯冲",
+      "enName": "Freefall Dive Cut",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "B",
+      "batch": 15,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 56,
+      "durationLabel": "28f / 0.93s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "cubic-bezier(0.7, 0, 0.84, 0)",
+      "visualSoul": "垂直向下加速俯冲穿透云层或面板，落地瞬间伴随微震定帧。",
+      "implementationSpec": "前段二次加速Y轴位移+FOV略增，落点叠加3帧damped bounce收尾。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M008",
+      "slug": "keyhole-aperture-reveal",
+      "zhName": "门缝视窗穿越",
+      "enName": "Keyhole Aperture Reveal",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "A",
+      "batch": 6,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 64,
+      "durationLabel": "26f / 0.87s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "从一条极细竖缝或圆角视窗缓缓撑开，揭露全屏主视觉。",
+      "implementationSpec": "双阶段clip-path inset展开：先撑开高度再横向铺满，节奏像电影拉幕。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M009",
+      "slug": "speed-ramp-hold",
+      "zhName": "速度坡道急停",
+      "enName": "Speed Ramp Freeze-Hold",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "S",
+      "batch": 1,
+      "engine": "Remotion",
+      "status": "shipped",
+      "durationFrames": 120,
+      "durationLabel": "120f / 4.0s",
+      "fps": 30,
+      "easingToken": "settle",
+      "curveRaw": "cubic-bezier(0.19, 1, 0.22, 1)",
+      "visualSoul": "高速切入后极速降速至近乎静止悬浮，凸显关键金句或产品亮点。",
+      "implementationSpec": "非线性remapFrame映射表：0-20%走完80%行程，后80%保持极慢漂移呼吸。",
+      "sourcePath": "shots/camera/M009-speed-ramp-hold/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "暗影底场与背景层独立胶片颗粒",
+        "速度积分单调连续刹车轨道（零斜率跳帧）",
+        "高速段惯性前倾与阻尼回正 + 轴向平滑模糊",
+        "等宽核心指标滚动计数与逐行遮罩结论",
+        "同向加速滑切离场"
+      ],
+      "props": [
+        {
+          "name": "kicker",
+          "type": "string",
+          "defaultValue": "交付效率实测"
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "defaultValue": "3.8×"
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "defaultValue": "快在起步一瞬间\n稳在落定每一秒"
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "爆发切入抓住目光，急刹悬停把关键数字钉进脑海。"
+        }
+      ],
+      "moodTags": [
+        "金句强调",
+        "节奏反差",
+        "科技感"
+      ],
+      "avoidWhen": "匀速滚动字幕条",
+      "antiSlopChecked": true,
+      "qaScore": 96
+    },
+    {
+      "id": "M010",
+      "slug": "origami-spatial-flip",
+      "zhName": "空间折叠翻面",
+      "enName": "Origami Spatial Flip",
+      "category": "运镜与空间转场",
+      "categoryDir": "camera",
+      "tier": "B",
+      "batch": 15,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 56,
+      "durationLabel": "28f / 0.93s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(220, 22)",
+      "visualSoul": "画面沿中轴像纸张一样带透视折叠翻面，露出背面全新模块。",
+      "implementationSpec": "preserve-3d+perspective(1200px)，背面挂载动态阴影遮罩随rotateX变暗变亮。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "运镜与空间转场"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M011",
+      "slug": "baseline-mask-rise",
+      "zhName": "逐行遮罩升起",
+      "enName": "Baseline Mask Rise",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "S",
+      "batch": 1,
+      "engine": "Remotion",
+      "status": "shipped",
+      "durationFrames": 120,
+      "durationLabel": "120f / 4.0s",
+      "fps": 30,
+      "easingToken": "settle",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "每行文字藏于不可见基线遮罩下，错落优雅升起，彻底告别廉价淡入。",
+      "implementationSpec": "外层overflow-hidden容器包裹，内层translateY(110%->0%)，行间stagger 4f。",
+      "sourcePath": "shots/typography/M011-baseline-mask-rise/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": true,
+      "layers": [
+        "暖纸鼠尾草呼吸底场（与文字层物理隔离）",
+        "赤陶短横线起笔与眉标遮罩升起",
+        "三行真字重主标题 4 帧错峰遮罩升起与 2% 落座回弹",
+        "程序化起收锋干笔马克笔横扫焦点句",
+        "逐行反向滑回基线遮罩收鞘退场"
+      ],
+      "props": [
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "defaultValue": "OPENMOTION · 序章"
+        },
+        {
+          "name": "lines",
+          "type": "string[]",
+          "defaultValue": "好的动效从不喧哗 / 只用恰到好处的停顿 / 让目光自然落座"
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "defaultValue": "克制，是最耐看的质感。"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "杂志风",
+        "金句开场",
+        "知识口播",
+        "黄金样板"
+      ],
+      "avoidWhen": "需要极强冲击破坏感的硬核转场",
+      "antiSlopChecked": true,
+      "qaScore": 97
+    },
+    {
+      "id": "M012",
+      "slug": "variable-weight-pulse",
+      "zhName": "变轴字重呼吸",
+      "enName": "Variable Weight Pulse",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "A",
+      "batch": 7,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "可变字体沿字重与字宽轴波浪式鼓胀，让大标题具备有机生命感。",
+      "implementationSpec": "插值font-variation-settings wght 300->800，按字符索引错位延迟0.06s。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M013",
+      "slug": "staggered-cascade",
+      "zhName": "字符瀑布错落",
+      "enName": "Staggered Glyph Cascade",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "S",
+      "batch": 1,
+      "engine": "GSAP",
+      "status": "shipped",
+      "durationFrames": 108,
+      "durationLabel": "108f / 3.6s",
+      "fps": 30,
+      "easingToken": "settle",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "按单字或词块快速错峰落位，带微幅旋转修正，读感凌厉干脆。",
+      "implementationSpec": "每字延迟2f，初始y:24px rotate:4deg scale:0.96，落位后无抖动干净收停。",
+      "sourcePath": "shots/typography/M013-staggered-cascade/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": true,
+      "layers": [
+        "暖纸纯净底场与背景层呼吸柔光",
+        "非等差加速错峰纯纵向活字下落（零歪斜旋转）",
+        "瞬时垂直速度模糊（落地平滑归零）",
+        "末字落槽触发整行 1 拍活版盖章微压与托线点亮",
+        "基线闸门向上收束退场"
+      ],
+      "props": [
+        {
+          "name": "tag",
+          "type": "string",
+          "defaultValue": "字字有声"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "defaultValue": "落笔有分量\n收势见真章"
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "每一次停顿，都踩在节拍上。"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "标题爆发",
+        "凌厉干脆",
+        "短视频钩子"
+      ],
+      "avoidWhen": "超过 30 字的长段落说明文案",
+      "antiSlopChecked": true,
+      "qaScore": 96
+    },
+    {
+      "id": "M014",
+      "slug": "scramble-text-decode",
+      "zhName": "乱码解码显影",
+      "enName": "Scramble Text Decode",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "S",
+      "batch": 2,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 66,
+      "durationLabel": "28f / 0.93s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "visualSoul": "从左至右由等宽符号高速跳变收敛为真文，科技感与信息密度拉满。",
+      "implementationSpec": "使用固定字符集+伪随机种子保证同帧渲染可复现，解码前沿高亮强调色。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M015",
+      "slug": "squash-stretch-headline",
+      "zhName": "弹力挤压标题",
+      "enName": "Squash & Stretch Headline",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "A",
+      "batch": 7,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 54,
+      "durationLabel": "22f / 0.73s",
+      "fps": 30,
+      "easingToken": "jelly",
+      "curveRaw": "spring(320, 18)",
+      "visualSoul": "遵循迪士尼体积守恒原则，落位瞬间微压扁再弹起，极适合情绪爆点词。",
+      "implementationSpec": "触底时scaleX:1.12 scaleY:0.86，回弹阶段反向过冲后稳态收1.0。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M016",
+      "slug": "kinetic-marquee-ribbon",
+      "zhName": "跑马灯无限视差",
+      "enName": "Kinetic Marquee Ribbon",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "A",
+      "batch": 7,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 120,
+      "durationLabel": "loop / 8s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "linear(constant velocity)",
+      "visualSoul": "双层反向超宽巨型文字带匀速流动，搭配倾斜角度形成背景动能场。",
+      "implementationSpec": "无缝克隆双轨+skewY(-3deg)，上下层反向速度差30%，鼠标/节奏可加速。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M017",
+      "slug": "marker-highlight-swipe",
+      "zhName": "笔触高光扫词",
+      "enName": "Marker Highlight Swipe",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "S",
+      "batch": 2,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "16f / 0.53s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "关键金句背后如荧光笔般横向划出色块，同步反白或加粗文字锁定视线。",
+      "implementationSpec": "背景色条scaleX从0->1（transformOrigin:left），比文字晚3帧启动强化重点。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M018",
+      "slug": "rolling-slot-word-drum",
+      "zhName": "景深轮盘滚词",
+      "enName": "Rolling Slot Word Drum",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "B",
+      "batch": 15,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "20f / 0.67s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(240, 24)",
+      "visualSoul": "句子中某一个槽位如机械翻牌器般上下滚换多个卖点词，效率极高。",
+      "implementationSpec": "固定行高裁剪窗，相邻旧词上移缩小淡出并微弱blur，新词带弹簧回正。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M019",
+      "slug": "split-axis-title-slide",
+      "zhName": "撕裂错位标题",
+      "enName": "Split-Axis Title Slide",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "A",
+      "batch": 7,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 66,
+      "durationLabel": "22f / 0.73s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "标题上下半幅被水平切开并从左右相反方向滑合咬齐，潮流杂志感强。",
+      "implementationSpec": "复制两层相同文字分别clip上下50%，反向translateX合拢瞬间加1px高光闪烁。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M020",
+      "slug": "stroke-to-fill-ink-reveal",
+      "zhName": "描边填充跃迁",
+      "enName": "Stroke-to-Fill Ink Reveal",
+      "category": "字体与排版动能",
+      "categoryDir": "typography",
+      "tier": "B",
+      "batch": 15,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "30f / 1.0s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "visualSoul": "巨型标题先以锐利空心线框出现，随后实体墨色自下而上灌满字腔。",
+      "implementationSpec": "Canvas描边字与遮罩填充字双轨绘制，填充前沿附加细微液面波纹。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "字体与排版动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M021",
+      "slug": "fluid-island-morph",
+      "zhName": "灵动岛形变",
+      "enName": "Fluid Island Morph",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "S",
+      "batch": 2,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "22f / 0.73s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(300, 26)",
+      "visualSoul": "紧凑胶囊丝滑膨胀为富信息卡片，内部元素与容器边框严格错峰解耦。",
+      "implementationSpec": "容器先行spring变形，内文延迟4帧fade+scale入场，收缩时先隐文再缩框。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M022",
+      "slug": "magnetic-cursor-pull",
+      "zhName": "磁吸光标牵引",
+      "enName": "Magnetic Cursor Pull",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "A",
+      "batch": 7,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "realtime",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(200, 18)",
+      "visualSoul": "按钮或图标感知光标靠近，产生弹性偏移与内层文字双倍跟手吸附。",
+      "implementationSpec": "计算指针至中心矢量并限制最大偏移12px；外框位移0.35倍，内标0.6倍。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M023",
+      "slug": "stacked-deck-deal",
+      "zhName": "卡片堆叠发牌",
+      "enName": "Stacked Deck Deal",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "S",
+      "batch": 2,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "32f / 1.07s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(230, 22)",
+      "visualSoul": "一叠功能卡片从底部依次飞牌散开至网格位，附带微角度随机错落感。",
+      "implementationSpec": "从共享中心点发散，stagger 5f，角度[-4°, +4°]逐帧收敛至0°，阴影同步落地。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M024",
+      "slug": "elastic-jelly-pop",
+      "zhName": "果冻过冲弹出",
+      "enName": "Elastic Jelly Pop",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "A",
+      "batch": 8,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "20f / 0.67s",
+      "fps": 30,
+      "easingToken": "jelly",
+      "curveRaw": "spring(420, 16)",
+      "visualSoul": "角标/表情/贴纸带着明显弹性阻尼从小到大啵地弹出，瞬间活跃情绪。",
+      "implementationSpec": "scale 0->1.14->0.96->1.0；避免全屏大元素滥用，专供轻量强调徽章。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M025",
+      "slug": "shared-element-hero-fly",
+      "zhName": "共享元素飞跃",
+      "enName": "Shared Element Hero Fly",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "S",
+      "batch": 2,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "24f / 0.8s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "visualSoul": "列表缩略图流畅飞行放大成为详情页主图，保持用户空间记忆不断裂。",
+      "implementationSpec": "FLIP技术测量首尾DOM矩形差，GPU transform反推过渡，无重排闪烁。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M026",
+      "slug": "tactile-ripple-confirm",
+      "zhName": "涟漪扩散确认",
+      "enName": "Tactile Ripple Confirm",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "B",
+      "batch": 15,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "18f / 0.6s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0, 0, 0.2, 1)",
+      "visualSoul": "点击瞬间从触控点荡开极淡同心波纹，同时按钮微压2%提供物理回馈。",
+      "implementationSpec": "点击态scale 0.96释放回1.0，涟漪scale 0->2.8透明度线性归零。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M027",
+      "slug": "spring-drawer-snap",
+      "zhName": "物理弹簧抽屉",
+      "enName": "Spring Drawer Snap",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "A",
+      "batch": 8,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 66,
+      "durationLabel": "20f / 0.67s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(280, 28)",
+      "visualSoul": "侧栏或底部面板带惯性吸附至停靠位，背板同步柔和压暗微缩放。",
+      "implementationSpec": "主画布scale(1->0.97)并增加圆角16px模拟景深退后，面板无回弹干脆锁止。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M028",
+      "slug": "3d-tilt-specular-hover",
+      "zhName": "倾斜反光悬浮",
+      "enName": "3D Tilt Specular Hover",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "A",
+      "batch": 8,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "realtime",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "卡片随虚拟光源角度微微俯仰，斜向高光薄膜在玻璃表面流动扫过。",
+      "implementationSpec": "rotateX/Y限制在±7°以内，radial-gradient高光中心反向映射提升材质真实感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M029",
+      "slug": "gooey-metaball-merge",
+      "zhName": "液态气泡融合",
+      "enName": "Gooey Metaball Merge",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "B",
+      "batch": 16,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "40f / 1.33s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "两颗圆形按钮或指示点靠近时产生黏性液桥拉丝并融为一体。",
+      "implementationSpec": "Canvas离屏blur+alpha阈值二值化，避开重度DOM滤镜性能坑。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M030",
+      "slug": "segmented-pill-glide",
+      "zhName": "分段指示滑轨",
+      "enName": "Segmented Pill Glide",
+      "category": "UI微交互与弹性物理",
+      "categoryDir": "ui-spring",
+      "tier": "A",
+      "batch": 8,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "14f / 0.47s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(350, 30)",
+      "visualSoul": "Tab切换时高亮药丸底块高速滑移，在飞行中段产生微幅横向拉伸。",
+      "implementationSpec": "起止边使用不同刚度弹簧：前沿先达、后沿追赶，塑造Apple级跟手感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "UI微交互与弹性物理"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M031",
+      "slug": "multi-plane-parallax",
+      "zhName": "2.5D相机多平面",
+      "enName": "Multi-Plane 2.5D Parallax",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "S",
+      "batch": 3,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "90f / 3.0s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "visualSoul": "将前景装饰、主体界面、远景网格分层拉出Z轴间距，相机缓推即生电影景深。",
+      "implementationSpec": "至少3层速度差：远景0.3x、主体1.0x、前景虚化1.6x，配微弱呼吸浮动。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M032",
+      "slug": "tilt-shift-rack-focus",
+      "zhName": "移轴微缩失焦",
+      "enName": "Tilt-Shift Rack Focus",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "A",
+      "batch": 8,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "焦点从前景卡片顺滑移向后方核心数据，失焦层同步增大模糊半径。",
+      "implementationSpec": "blur(0->8px)与opacity微降联动，严禁整屏无差别糊成一团。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M033",
+      "slug": "elevated-card-stack",
+      "zhName": "悬浮卡片梯次",
+      "enName": "Elevated Card Stack Cascade",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "S",
+      "batch": 3,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(220, 24)",
+      "visualSoul": "三至五张业务卡片在斜置三维空间依次浮出，形成强烈 SaaS 架构层次。",
+      "implementationSpec": "统一perspective+rotateX(12°)rotateY(-14°)，每层translateZ增量60px并投射柔影。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M034",
+      "slug": "foreground-bokeh-wipe",
+      "zhName": "前景虚化遮挡",
+      "enName": "Foreground Bokeh Wipe",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "B",
+      "batch": 16,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "24f / 0.8s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "visualSoul": "巨大柔焦光斑或深色前景物件高速掠过镜头前，顺势遮蔽完成场景切换。",
+      "implementationSpec": "blur(22px)半透明几何体从左至右横跨，遮住屏幕50%+那一帧硬切底图。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M035",
+      "slug": "perspective-grid-fly",
+      "zhName": "透视网格推进",
+      "enName": "Perspective Grid Flythrough",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "A",
+      "batch": 9,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 4s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "linear(ease-in start)",
+      "visualSoul": "低视角无尽空间网格朝观众迎面流动，远端自然消失于柔和雾化地平线。",
+      "implementationSpec": "Canvas绘制透视收敛线，远端15%叠加与背景同色渐变雾罩消除硬切。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M036",
+      "slug": "isometric-exploded-view",
+      "zhName": "轴测等距拆解",
+      "enName": "Isometric Exploded View",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "A",
+      "batch": 9,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "42f / 1.4s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "产品模块或系统分层像精密机械爆炸图般垂直拉开，逐层贴出注释线。",
+      "implementationSpec": "统一等距矩阵变换，垂直间距按层索引线性放大，配套细线引出延迟8f。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M037",
+      "slug": "skewed-saas-pan",
+      "zhName": "屏幕空间斜切",
+      "enName": "Skewed SaaS Showcase Pan",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "S",
+      "batch": 3,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "60f / 2.0s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "Linear/Stripe爆款镜头：斜放UI界面配合长距慢移，中途平滑拉正聚焦按钮。",
+      "implementationSpec": "前40f维持rotateX(16°)rotateZ(-4°)平移，后20f回正至平面特写。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M038",
+      "slug": "glossy-floor-reflection",
+      "zhName": "镜像地面倒影",
+      "enName": "Glossy Floor Reflection Glide",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "B",
+      "batch": 16,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "45f / 1.5s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "visualSoul": "界面底部投射柔和渐变倒影，随主体浮升距离同步拉远并模糊衰减。",
+      "implementationSpec": "垂直翻转镜像副本叠加mask-image透明衰减，blur随抬升高度线性加码。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M039",
+      "slug": "focus-pull-z-swap",
+      "zhName": "景深焦点转移",
+      "enName": "Focus Pull Z-Depth Swap",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "A",
+      "batch": 9,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "28f / 0.93s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "visualSoul": "前排对象退往后景变小失焦，后排重点对象穿透而来清晰放大居中。",
+      "implementationSpec": "交换两对象zIndex时机严格卡在交错50%处，避免穿模跳变。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M040",
+      "slug": "glass-layer-peel-back",
+      "zhName": "层级剥离透视",
+      "enName": "Glass Layer Peel-Back",
+      "category": "景深层叠与视差",
+      "categoryDir": "depth",
+      "tier": "B",
+      "batch": 16,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "34f / 1.13s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(200, 22)",
+      "visualSoul": "半透明表层像保护膜般掀起掀开，揭露下方核心架构或代码逻辑。",
+      "implementationSpec": "半透明渐变面板带transformOrigin:left旋转展开，内侧压微弱边缘反光。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "景深层叠与视差"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M041",
+      "slug": "frosted-sheen-sweep",
+      "zhName": "玻璃拟态扫光",
+      "enName": "Frosted Glass Sheen Sweep",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "S",
+      "batch": 3,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 66,
+      "durationLabel": "28f / 0.93s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "一道纤细斜向高光掠过磨砂玻璃卡片，瞬间拉开高端硬件与廉价扁平色块差距。",
+      "implementationSpec": "线性渐变白光4%-20%-0%倾斜20°平移穿越，每3.5s触发一次不过度抢戏。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M042",
+      "slug": "animated-border-beam",
+      "zhName": "边缘轮廓流光",
+      "enName": "Animated Border Beam",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "S",
+      "batch": 3,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 3.2s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "linear(continuous)",
+      "visualSoul": "一束高能光带沿圆角卡片1px描边匀速绕行，精准锁定当前焦点区域。",
+      "implementationSpec": "conic-gradient旋转遮罩仅露出1px边缝，主色调保持低饱和单色系。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M043",
+      "slug": "analog-film-grain",
+      "zhName": "胶片颗粒暗角",
+      "enName": "Analog Film Grain Vignette",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "A",
+      "batch": 9,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "persistent",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "step(12fps flicker)",
+      "visualSoul": "全画面叠加极细腻动态胶片噪点与柔和暗角，彻底消除数字塑料感。",
+      "implementationSpec": "6-tile缓存噪点低透明度(3%-6%)每2-3帧刷新offset，禁止过度脏暗。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M044",
+      "slug": "chromatic-rgb-glitch",
+      "zhName": "色散RGB故障",
+      "enName": "Chromatic RGB Split Glitch",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "A",
+      "batch": 9,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 36,
+      "durationLabel": "10f / 0.33s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "step(sharp burst)",
+      "visualSoul": "转场冲击点瞬时拉开红青色通道偏移并伴随水平切片抖动，极速收复。",
+      "implementationSpec": "严格限制在3-6帧内完成，作为冲击点调味而非长时间背景闪烁。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M045",
+      "slug": "volumetric-god-ray",
+      "zhName": "体积光束穿透",
+      "enName": "Volumetric God-Ray Sweep",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "B",
+      "batch": 16,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "60f / 2.0s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "斜射丁达尔软光束缓慢横扫暗场舞台，赋予画面影院级空间空气感。",
+      "implementationSpec": "多层宽羽化径向/圆锥渐变混合screen模式，配合慢速尘埃微粒飘动。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M046",
+      "slug": "liquid-chrome-flow",
+      "zhName": "液态金属高光",
+      "enName": "Liquid Chrome Specular Flow",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "B",
+      "batch": 17,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 5s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "冷暖高光在曲面或字形上像流动水银一样扭曲折射，适合先锋设计感。",
+      "implementationSpec": "Canvas叠加正弦扭曲色带渐变映射，低帧耗时替代重型WebGL。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M047",
+      "slug": "dynamic-spotlight-reveal",
+      "zhName": "局部聚光探照",
+      "enName": "Dynamic Spotlight Reveal",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "A",
+      "batch": 10,
+      "engine": "Remotion/SVG",
+      "status": "shipped",
+      "durationFrames": 156,
+      "durationLabel": "156f / 5.2s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "visualSoul": "深炭暗室里双层聚光光束锐利扫过休眠卡片墙并触发微亮感应，锁定高反差暖瓷白主角卡后焦糖琥珀光学扫描带通电唤醒实时数字、曲线与状态灯，眉标自然嵌入 OpenMotion-Cards 品牌铭牌，磁吸定格后光圈收束退场。",
+      "implementationSpec": "遵循三色 60/30/10 黄金法则（默认 amber-darkroom：深炭暗室 + 亮瓷主角卡 + 焦糖琥珀 #E86F2C），支持 12 套 2/3/4/5 色盘一键切换；双层体积光柱 + 中心聚光亮斑 + 卡片破暗通电唤醒 + Hold 期 0 抖动 + Aperture 退场。",
+      "sourcePath": "shots/lighting/M047-dynamic-spotlight-reveal/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "精密光学暗室底场、坐标微网格与胶片微粒（MotionStage）",
+        "纯动态休眠 Bento 产品卡片墙与光束近距微亮感应层",
+        "卡形软孔光学暗场遮罩与冷白体积光柱浮尘层",
+        "主角卡立体抬升、光学扫描通电唤醒内核与磁吸脉冲环",
+        "自发光排版注记、干笔触高光与光学光圈收束退场层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "headlineLine1",
+          "type": "string",
+          "defaultValue": "一束光锁定"
+        },
+        {
+          "name": "headlineLine2",
+          "type": "string",
+          "defaultValue": "让核心指标活起来"
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "关键增长实时归因，一眼聚焦业务主引擎。"
+        },
+        {
+          "name": "heroTag",
+          "type": "string",
+          "defaultValue": "实时推理集群"
+        },
+        {
+          "name": "heroTitle",
+          "type": "string",
+          "defaultValue": "自动化转化引擎"
+        },
+        {
+          "name": "heroMetricValue",
+          "type": "number",
+          "defaultValue": 218.6
+        },
+        {
+          "name": "heroMetricLabel",
+          "type": "string",
+          "defaultValue": "季度净增转化"
+        },
+        {
+          "name": "heroStatus",
+          "type": "string",
+          "defaultValue": "在线运行"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "amber-darkroom"
+        }
+      ],
+      "moodTags": [
+        "光影质感",
+        "产品发布开场",
+        "精密光学暗室",
+        "数据唤醒"
+      ],
+      "avoidWhen": "需要高密度长篇表格同时平铺阅读的说明页",
+      "antiSlopChecked": true,
+      "qaScore": 96
+    },
+    {
+      "id": "M048",
+      "slug": "halation-bloom-pulse",
+      "zhName": "柔焦辉光呼吸",
+      "enName": "Halation Bloom Pulse",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "A",
+      "batch": 10,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "loop / 2.8s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "高光核心外溢一层柔和暖红/冷青胶片光晕，轻柔呼吸营造情绪张力。",
+      "implementationSpec": "仅复制核心高亮元素低不透明度叠加，保持主文字锐利可读。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M049",
+      "slug": "crt-scanline-boot",
+      "zhName": "扫描线CRT显像",
+      "enName": "CRT Scanline Phosphor Boot",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "B",
+      "batch": 17,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "20f / 0.67s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "复古显示器点亮：中心亮线先横向炸开再纵向上下撑满并留下细密扫线。",
+      "implementationSpec": "2阶段scaleX->scaleY展开+repeating-linear-gradient 2px微弱扫描纹。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M050",
+      "slug": "caustic-refraction",
+      "zhName": "焦散水波折射",
+      "enName": "Caustic Refraction Shimmer",
+      "category": "光影质感与后期",
+      "categoryDir": "lighting",
+      "tier": "B",
+      "batch": 17,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 6s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "sine smooth",
+      "visualSoul": "像泳池底摇曳光斑般的网状焦散亮纹缓慢流淌，打造治愈通透氛围。",
+      "implementationSpec": "双层低对比正弦噪点网格错速叠加，opacity控制在8%-15%。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "光影质感与后期"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M051",
+      "slug": "bass-drop-shake",
+      "zhName": "强拍冲击震屏",
+      "enName": "Bass Drop Micro-Shake",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "S",
+      "batch": 4,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 42,
+      "durationLabel": "10f / 0.33s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "damped decay",
+      "visualSoul": "音乐重拍或标题砸落时触发极短衰减微震与1.04x微弹放大，拳拳到肉。",
+      "implementationSpec": "随机位移振幅随e^(-0.45t)快速归零，最大偏移不超过6px避免眩晕。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M052",
+      "slug": "stop-motion-posterize",
+      "zhName": "抽帧定格质感",
+      "enName": "Stop-Motion Posterize Time",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "B",
+      "batch": 17,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "variable",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "step(8-12fps)",
+      "visualSoul": "故意将60fps平滑动画量化为8-12fps阶梯跳帧，营造潮酷定格手作感。",
+      "implementationSpec": "Math.floor(frame / 3) * 3 取样帧驱动，背景可保留高帧率做反差。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M053",
+      "slug": "staccato-triple-flash",
+      "zhName": "三连闪切节奏",
+      "enName": "Staccato Triple Flash Cut",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "A",
+      "batch": 10,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "12f / 0.4s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "step(4f per cut)",
+      "visualSoul": "副歌高潮处以每镜4帧快速闪切3张特写图，在第4拍稳稳落入主标题。",
+      "implementationSpec": "严格对齐BPM节拍表，每次切镜微变放大倍率(+4%)制造逼近感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M054",
+      "slug": "anticipation-recoil",
+      "zhName": "预备蓄力回弹",
+      "enName": "Anticipation Recoil Launch",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "S",
+      "batch": 4,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 66,
+      "durationLabel": "22f / 0.73s",
+      "fps": 30,
+      "easingToken": "anticipation",
+      "curveRaw": "cubic-bezier(0.36, 0, 0.66, -0.56)",
+      "visualSoul": "物体向右高速发射前先向左微缩后撤蓄力，瞬间赋予动画真实肌肉与重量。",
+      "implementationSpec": "前25%时间反向移动10%行程并轻微压缩，后75%爆发式冲出目标位。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M055",
+      "slug": "ramp-down-hero-impact",
+      "zhName": "慢放聚焦爆点",
+      "enName": "Ramp-Down Hero Impact",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "A",
+      "batch": 10,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "38f / 1.27s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.12, 0.9, 0.2, 1)",
+      "visualSoul": "爆点动作触碰前瞬切0.2x超慢动作拉长悬念，松开瞬间骤然弹回常速。",
+      "implementationSpec": "关键接触帧加1帧高光反白或缩放冲击波环，强调打击点。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M056",
+      "slug": "beat-ring-pulse",
+      "zhName": "节拍波纹扩散",
+      "enName": "Beat-Synced Ring Pulse",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "B",
+      "batch": 17,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "24f / 0.8s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "鼓点每敲一次便从主体背后扩出纤细线框圆环，视觉化呼吸律动。",
+      "implementationSpec": "读取BPM时间戳列表触发脉冲队列，ring边宽从3px渐细至0.5px消散。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M057",
+      "slug": "rhythmic-split-grid",
+      "zhName": "画中画多格律动",
+      "enName": "Rhythmic Split-Screen Grid",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "A",
+      "batch": 10,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(260, 24)",
+      "visualSoul": "屏幕按节拍一分为二、二分为四快速切换多角度演示，信息紧凑高效。",
+      "implementationSpec": "统一gutter间距8px与圆角，每次分裂同步触发新窗口内容微弹缩放。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M058",
+      "slug": "reverse-implosion-snap",
+      "zhName": "倒放吸回聚合",
+      "enName": "Reverse Implosion Snap",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "B",
+      "batch": 18,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 54,
+      "durationLabel": "20f / 0.67s",
+      "fps": 30,
+      "easingToken": "backout",
+      "curveRaw": "cubic-bezier(0.68, -0.55, 0.27, 1.55)",
+      "visualSoul": "满屏散落组件如被黑洞吸引般骤然聚拢收进中心ICON，清爽利落收尾。",
+      "implementationSpec": "各元件按距中心距离反向设置延迟，远者先行、近者压轴合并。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M059",
+      "slug": "punch-in-jump-zoom",
+      "zhName": "跳切放大强调",
+      "enName": "Punch-In Jump Zoom",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "S",
+      "batch": 4,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "24f / 0.8s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "step(instant) + subtle hold",
+      "visualSoul": "知识口播与教程王牌技巧：语气转折处硬切放大118%，牢牢锁住注意力。",
+      "implementationSpec": "放大后锁定新焦点坐标(如关键词或面部眼睛)，并保持极缓1%推镜防死板。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M060",
+      "slug": "idle-ambient-float",
+      "zhName": "余韵微漂悬浮",
+      "enName": "Idle Ambient Float Drift",
+      "category": "节奏卡点与剪辑律动",
+      "categoryDir": "rhythm",
+      "tier": "A",
+      "batch": 11,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 4.2s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "sine smooth",
+      "visualSoul": "主体背景或装饰层保持幅度极轻的非同步微漂，主文字落定后锁死。",
+      "implementationSpec": "不同背景层分别采用质数周期(3.7s/4.3s/5.1s)，振幅≤6px，旋转≤0.8°。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "节奏卡点与剪辑律动"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M061",
+      "slug": "odometer-rolling-counter",
+      "zhName": "滚动计数器",
+      "enName": "Odometer Rolling Counter",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "S",
+      "batch": 4,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "34f / 1.13s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "KPI关键数字如机械里程表逐位飞速滚动，最终咬齐在目标战绩数字。",
+      "implementationSpec": "强制tabular-nums等宽数字防左右晃动；末尾2位单独放缓制造悬念。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M062",
+      "slug": "racing-bar-leaderboard",
+      "zhName": "动态排行竞速",
+      "enName": "Racing Bar Leaderboard",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "A",
+      "batch": 11,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "90f / 3.0s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "visualSoul": "多条柱状随时间推进互相超车交换名次，极具故事感与对比爆发力。",
+      "implementationSpec": "排名Y坐标单独加弹簧阻尼缓冲，超车时领跑条触发微弱边框强调。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M063",
+      "slug": "trajectory-path-trace",
+      "zhName": "曲线描边追踪",
+      "enName": "Trajectory Path Trace",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "S",
+      "batch": 4,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 78,
+      "durationLabel": "42f / 1.4s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "增长折线自左向右一笔绘出，发光前沿游标同步牵引浮动数值气泡。",
+      "implementationSpec": "Canvas沿折线弧长比例截断绘制，底下面积渐变同步向右裁切显现。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M064",
+      "slug": "network-pulse-propagation",
+      "zhName": "节点脉冲连线",
+      "enName": "Network Pulse Propagation",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "A",
+      "batch": 11,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "48f / 1.6s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "拓扑节点间亮起流动光粒沿着连线逐级点亮下游模块，演绎AI/工作流。",
+      "implementationSpec": "每个信号点沿贝塞尔连线t∈[0,1]推进，抵达目标触发节点1.15x脉冲环。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M065",
+      "slug": "radial-gauge-fill",
+      "zhName": "环形仪表充能",
+      "enName": "Radial Gauge Fill-Up",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "A",
+      "batch": 11,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "32f / 1.07s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "圆环进度弧顺时针饱满蓄能，同步中心百分比滚动与达标颜色跃迁。",
+      "implementationSpec": "圆头lineCap，轨道底层保留浅灰全圆，弧头加小高光圆点增强精度感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M066",
+      "slug": "heatmap-wave-ignition",
+      "zhName": "热力图波浪点亮",
+      "enName": "Heatmap Wave Ignition",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "B",
+      "batch": 18,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "贡献墙/矩阵色块沿对角线如多米诺骨牌般翻起着色，展现密度爆发。",
+      "implementationSpec": "延迟时间=(row+col)*1.5f，高值格叠加极短弹性scale(0.6->1.0)跃出。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M067",
+      "slug": "funnel-tier-cascade",
+      "zhName": "漏斗梯级沉降",
+      "enName": "Funnel Tier Cascade",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "A",
+      "batch": 11,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(240, 24)",
+      "visualSoul": "转化漏斗各层自上而下依次展开宽度，旁边同步弹出折损率胶囊徽章。",
+      "implementationSpec": "宽度相对上一层收缩计算，层间连线虚线流向箭头保持极轻动势。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M068",
+      "slug": "scatter-cluster-morph",
+      "zhName": "散点聚簇重组",
+      "enName": "Scatter Cluster Morph",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "B",
+      "batch": 18,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 78,
+      "durationLabel": "44f / 1.47s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "visualSoul": "随机散布样本点快速飞向各自类别质心聚类成团，直观讲清算法分群。",
+      "implementationSpec": "每个粒子存储起止坐标并沿略带弧度二次贝塞尔插值避免直线撞车。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M069",
+      "slug": "candlestick-momentum",
+      "zhName": "K线逐根吞吐",
+      "enName": "Candlestick Momentum Build",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "B",
+      "batch": 18,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "48f / 1.6s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(280, 26)",
+      "visualSoul": "行情蜡烛从开盘价向上下实体抽拉生长并弹出影线，最后定格在收盘区间。",
+      "implementationSpec": "每根间隔3f，影线先行实体滞后1f抽长，涨跌采用低饱和克制配色。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M070",
+      "slug": "delta-comparison-bar",
+      "zhName": "指标对比天平",
+      "enName": "Delta Comparison Bar Swing",
+      "category": "数据叙事与图表动能",
+      "categoryDir": "dataviz",
+      "tier": "A",
+      "batch": 12,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "30f / 1.0s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(230, 22)",
+      "visualSoul": "新旧方案两根横条从零竞速弹出，差值区间高亮标出提升百分比倍差。",
+      "implementationSpec": "基准灰条先定格，新方案主色条稍迟3f爆发超过并在末尾画出括号标注。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "数据叙事与图表动能"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M071",
+      "slug": "aurora-mesh-drift",
+      "zhName": "极光流体渐变",
+      "enName": "Aurora Mesh Fluid Drift",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "S",
+      "batch": 5,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 120,
+      "durationLabel": "loop / 10s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "sine smooth",
+      "visualSoul": "数团低饱和暖冷柔光斑在底层极其缓慢交叉融合，构建高级氛围底画布。",
+      "implementationSpec": "3-4个径向渐变圆沿利萨如曲线慢移并加轻微噪点防色带断层。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M072",
+      "slug": "perlin-flow-ribbons",
+      "zhName": "噪点力场流线",
+      "enName": "Perlin Flow Field Ribbons",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "B",
+      "batch": 18,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 120,
+      "durationLabel": "loop / 8s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "continuous noise",
+      "visualSoul": "数百条半透明细丝顺着矢量力场优雅穿梭编织，宛如数据气流或微风。",
+      "implementationSpec": "Canvas尾迹半透明清屏(alpha 0.08)，控制线宽≤1.2px保持高级留白。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M073",
+      "slug": "particle-swarm-logo",
+      "zhName": "粒子聚合LOGO",
+      "enName": "Particle Swarm Convergence",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "A",
+      "batch": 12,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "48f / 1.6s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.19, 1, 0.22, 1)",
+      "visualSoul": "漫天离散微粒沿漩涡轨道疾速收拢，精准吸附构成品牌符号或文字。",
+      "implementationSpec": "离屏Canvas采样目标像素坐标生成粒子终点；收拢完淡入矢量实底防锯齿。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M074",
+      "slug": "pixel-shatter-dissolve",
+      "zhName": "像素碎裂消散",
+      "enName": "Pixel Shatter Dissolve",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "A",
+      "batch": 12,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "28f / 0.93s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "cubic-bezier(0.4, 0, 1, 1)",
+      "visualSoul": "旧卡片从一角开始被拆解成无数微方块乘风飞散淡出，利落告别上一幕。",
+      "implementationSpec": "网格采样色块+随位置叠加风向加速度与微弱随机旋转衰减。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M075",
+      "slug": "sine-wave-ribbon",
+      "zhName": "丝带波浪正弦",
+      "enName": "Sine Wave Ribbon Undulate",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "B",
+      "batch": 19,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 6s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "sine smooth",
+      "visualSoul": "多层平行细线随相位差叠加正弦起伏，形成极具韵律感的等高线地形。",
+      "implementationSpec": "6-10条弧线共享低频包络，两端收束至基线避免画面杂乱。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M076",
+      "slug": "geometric-kaleido-bloom",
+      "zhName": "矢量几何万花",
+      "enName": "Geometric Kaleido Bloom",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "B",
+      "batch": 19,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "40f / 1.33s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "visualSoul": "极简圆弧、三角与环线从中心按对称放射律动绽放，适合片头转场装饰。",
+      "implementationSpec": "旋转对称拷贝6-8瓣，逐帧插值半径与旋转角，严控2种配色以内。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M077",
+      "slug": "shockwave-dust-ring",
+      "zhName": "能量冲击环波",
+      "enName": "Shockwave Dust Ring Burst",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "A",
+      "batch": 12,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 54,
+      "durationLabel": "22f / 0.73s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "主元素落定瞬间向外炸出细环波纹与十余颗微小碎光，强化打击确认感。",
+      "implementationSpec": "环半径快速扩大同时strokeWidth归零；小碎粒带空气阻力减速停飘。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M078",
+      "slug": "starfield-hyper-warp",
+      "zhName": "星尘视差穿梭",
+      "enName": "Starfield Hyper-Warp",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "B",
+      "batch": 19,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "cubic-bezier(0.7, 0, 0.84, 0)",
+      "visualSoul": "中心点辐射出拉伸星光线段高速扑面而来，营造穿越跃迁的震撼序幕。",
+      "implementationSpec": "径向线段长度随速度参数动态拉长，速度归零瞬间缩回静谧圆点。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M079",
+      "slug": "audio-equalizer-bars",
+      "zhName": "声波频谱跃动",
+      "enName": "Audio Reactive Equalizer Bars",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "A",
+      "batch": 12,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "realtime",
+      "fps": 30,
+      "easingToken": "jelly",
+      "curveRaw": "spring(380, 22)",
+      "visualSoul": "伴随人声口播或音乐实时起伏的圆角胶囊柱阵，让无声视频也显得节奏鲜明。",
+      "implementationSpec": "FFT分频平滑指数衰减防闪烁，两侧柱高叠加对称包络窗提升构图美感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M080",
+      "slug": "dot-matrix-ripple",
+      "zhName": "点阵矩阵波澜",
+      "enName": "Dot Matrix Ripple Field",
+      "category": "粒子流体与生成几何",
+      "categoryDir": "generative",
+      "tier": "B",
+      "batch": 19,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "loop / 5s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "sine smooth",
+      "visualSoul": "规整间距圆点背景受隐形波源扰动，逐点产生缩放与明暗涟漪起伏。",
+      "implementationSpec": "用距波源中心d计算sin(d*k - t)，单点半径映射在1.2px-4px克制区间。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "粒子流体与生成几何"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M081",
+      "slug": "guided-cursor-demo",
+      "zhName": "光标自动演示",
+      "enName": "Guided Cursor Click Demo",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "S",
+      "batch": 5,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "42f / 1.4s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.35, 0, 0.25, 1)",
+      "visualSoul": "带真实惯性的模拟光标沿弧线移向按钮、悬停微停、轻压点击并触发界面响应。",
+      "implementationSpec": "使用微弯贝塞尔轨迹避免直线机器人感；点击前停留4f，点击时缩至0.88。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M082",
+      "slug": "smooth-zoom-region",
+      "zhName": "焦点放大镜跟拍",
+      "enName": "Smooth Zoom-to-Region Pan",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "S",
+      "batch": 5,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "34f / 1.13s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "整张软件界面丝滑推近1.6x并平稳跟焦至正在操作的小区域，观众一眼看清。",
+      "implementationSpec": "以目标交互中心点设为transformOrigin，操作完再柔和拉回全局视野。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M083",
+      "slug": "mac-window-lift",
+      "zhName": "窗口入场浮升",
+      "enName": "Mac Window Lift-In",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "S",
+      "batch": 5,
+      "engine": "Remotion",
+      "status": "shipped",
+      "durationFrames": 135,
+      "durationLabel": "135f / 4.5s",
+      "fps": 30,
+      "easingToken": "settle",
+      "curveRaw": "spring(220, 26)",
+      "visualSoul": "带拟真三色交通灯边框的应用窗口从下方微倾斜抬升落座，投影渐深定格。",
+      "implementationSpec": "初始translateY(48px) scale(0.94) rotateX(8°)，落定同步展开柔和漫射投影。",
+      "sourcePath": "shots/product-demo/M083-mac-window-lift/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "瓷白清透双色环境光舞台",
+        "macOS 窗口 3D 阻尼浮升 + 落座彻底拍平纯 2D 直渲",
+        "季度净增长滚动指标与矢量面积折线描边",
+        "右侧三渠道归因卡片 5 帧层级错峰充能",
+        "矢量指针滑入点亮实时同步 + 光圈收拢退场"
+      ],
+      "props": [
+        {
+          "name": "windowTitle",
+          "type": "string",
+          "defaultValue": "增长总览 · Q4 实时看板"
+        },
+        {
+          "name": "appLabel",
+          "type": "string",
+          "defaultValue": "PRODUCT OVERVIEW"
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "defaultValue": "核心增长一目了然"
+        },
+        {
+          "name": "statusBadge",
+          "type": "string",
+          "defaultValue": "实时同步"
+        }
+      ],
+      "moodTags": [
+        "SaaS演示",
+        "产品发布",
+        "黄金样板",
+        "高端硬件感"
+      ],
+      "avoidWhen": "无 UI 语义的纯情绪片尾",
+      "antiSlopChecked": true,
+      "qaScore": 97
+    },
+    {
+      "id": "M084",
+      "slug": "before-after-slider",
+      "zhName": "双屏前后对比",
+      "enName": "Before-After Slider Wipe",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "A",
+      "batch": 13,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "46f / 1.53s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "竖直分隔手柄带双向箭头左右滑扫，直观对比优化前后画质或动效升级效果。",
+      "implementationSpec": "上层clip-path inset右裁剪随手柄同步，左右贴出低干扰半透明标签。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M085",
+      "slug": "callout-pin-sequence",
+      "zhName": "提示气泡依次弹",
+      "enName": "Callout Pin Sequence",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "A",
+      "batch": 13,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 78,
+      "durationLabel": "38f / 1.27s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(300, 22)",
+      "visualSoul": "界面关键部位依次长出锚点圆圈与引导细线，末尾弹性展开精炼卖点标签。",
+      "implementationSpec": "顺序三拍：锚点脉冲(4f)->连线伸展(8f)->标签弹出(10f)，同时只高亮一个。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M086",
+      "slug": "pipeline-step-lit",
+      "zhName": "工作流节点点亮",
+      "enName": "Pipeline Step Illumination",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "A",
+      "batch": 13,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "50f / 1.67s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "从左至右的自动化节点依次由灰态切换为完成态，连线充能流动演示执行链。",
+      "implementationSpec": "当前激活态带微弱呼吸光圈，已通过节点打勾落稳，未到达维持低对比。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M087",
+      "slug": "live-type-filter",
+      "zhName": "搜索框打字筛选",
+      "enName": "Live Type-to-Filter Mock",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "A",
+      "batch": 13,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "44f / 1.47s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "human typing jitter",
+      "visualSoul": "模拟真人节奏在搜索框敲入关键词，下方结果列表实时平滑剔除重排。",
+      "implementationSpec": "字符间隔加入确定性微小抖动模拟真手速，保留闪烁竖线光标增强临场感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M088",
+      "slug": "code-diff-scroll",
+      "zhName": "代码块逐行高亮",
+      "enName": "Code Diff Focus Scroll",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "A",
+      "batch": 13,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "42f / 1.4s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "visualSoul": "编辑器自动平滑滚动至关键改动行，非焦点行压暗40%，绿增红删条逐行显影。",
+      "implementationSpec": "采用等宽字体与圆角焦点高亮底带，配合顶部文件路径标签增强工程感。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M089",
+      "slug": "handset-angled-slide",
+      "zhName": "移动端斜插滑入",
+      "enName": "Handset Mockup Angled Slide",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "B",
+      "batch": 19,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "30f / 1.0s",
+      "fps": 30,
+      "easingToken": "apple",
+      "curveRaw": "spring(230, 24)",
+      "visualSoul": "两台错落角度的手机样机自底部一前一后交错插进画面，适配竖屏功能演示。",
+      "implementationSpec": "前机清晰位移大、后机略缩小微滞后4f，内部屏幕同步滚动展示真实页面。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M090",
+      "slug": "stamp-badge-drop",
+      "zhName": "徽章荣誉落印",
+      "enName": "Stamp Badge Drop-In",
+      "category": "产品演示与SaaS镜头",
+      "categoryDir": "product-demo",
+      "tier": "B",
+      "batch": 20,
+      "engine": "GSAP",
+      "status": "planned",
+      "durationFrames": 48,
+      "durationLabel": "16f / 0.53s",
+      "fps": 30,
+      "easingToken": "anticipation",
+      "curveRaw": "cubic-bezier(0.36, 0, 0.66, -0.56)",
+      "visualSoul": "印章/“已验证”徽章自镜头前方高速重砸盖下，伴随微震与极淡墨迹散开。",
+      "implementationSpec": "scale(2.2->1.0)配微倾(-8°)，触底瞬间叠加2帧屏幕震动与高光环消散。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "产品演示与SaaS镜头"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M091",
+      "slug": "monogram-stroke-genesis",
+      "zhName": "极简点线生徽",
+      "enName": "Monogram Stroke Genesis",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "A",
+      "batch": 14,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 75,
+      "durationLabel": "36f / 1.2s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "单颗中心圆点拉展出几何弧线与轴线，精炼勾勒成品牌徽标并淡入字标。",
+      "implementationSpec": "分段插值路径绘制进度，主徽标落定后品牌字标滞后6f基线升起。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M092",
+      "slug": "eclipse-horizon-reveal",
+      "zhName": "暗场破晓揭幕",
+      "enName": "Eclipse Horizon Reveal",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "A",
+      "batch": 14,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "50f / 1.67s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "深色圆盘边缘悄然渗出月蚀般细亮弧光，慢慢漫延照亮整个品牌标题。",
+      "implementationSpec": "径向高光偏移从-40%推至中心，高光色选单一温润主色避免廉价彩虹。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M093",
+      "slug": "rapid-reel-montage",
+      "zhName": "快闪混剪钩子",
+      "enName": "Rapid Reel Hook Montage",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "A",
+      "batch": 14,
+      "engine": "Shotcraft",
+      "status": "planned",
+      "durationFrames": 60,
+      "durationLabel": "45f / 1.5s",
+      "fps": 30,
+      "easingToken": "whip",
+      "curveRaw": "beat-aligned steps",
+      "visualSoul": "开场前1.5秒用高反差大字+代表作品极速快闪抛锚，迅速建立专业气场。",
+      "implementationSpec": "每秒切3-4镜，每镜中央统一保留一条不变的锚定基线防止眼睛疲劳。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M094",
+      "slug": "editorial-chapter-card",
+      "zhName": "章节大字定版",
+      "enName": "Editorial Chapter Title Card",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 5,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 84,
+      "durationLabel": "40f / 1.33s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "visualSoul": "杂志风极简章节过渡板：编号角标、横线伸展、巨型衬线/无衬线标题依次落稳。",
+      "implementationSpec": "三段节拍：细线scaleX展开(10f)->大标题遮罩升起(14f)->副标淡出定格停留。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M095",
+      "slug": "paper-collage-rip",
+      "zhName": "撕纸拼贴定格",
+      "enName": "Paper Collage Rip Reveal",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "B",
+      "batch": 20,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 66,
+      "durationLabel": "22f / 0.73s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "step(10fps)",
+      "visualSoul": "锯齿状毛边纸张斜向揭开并带轻微投影起伏，适合人文/播客/复古潮流片头。",
+      "implementationSpec": "clip-path锯齿折线边缘+投影offset随掀起角度动态拉大，配抽帧微抖。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M096",
+      "slug": "kinetic-tape-slap",
+      "zhName": "胶带横幅贴入",
+      "enName": "Kinetic Tape Seal Slap",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "B",
+      "batch": 20,
+      "engine": "CSS/Spring",
+      "status": "planned",
+      "durationFrames": 54,
+      "durationLabel": "18f / 0.6s",
+      "fps": 30,
+      "easingToken": "jelly",
+      "curveRaw": "spring(320, 20)",
+      "visualSoul": "半透明斜贴警示/标签胶带高速拍贴在画面一角，带来强街头海报张力。",
+      "implementationSpec": "微倾斜-3°到+2°错落，表面压微弱纸纤维纹理与边缘微卷阴影。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M097",
+      "slug": "aperture-iris-outro",
+      "zhName": "光门LOGO收尾",
+      "enName": "Aperture Iris Outro Lockup",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "A",
+      "batch": 14,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 78,
+      "durationLabel": "34f / 1.13s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "visualSoul": "全屏画面如相机光圈般收束成中央圆形徽标，干净利落完成片尾CTA定格。",
+      "implementationSpec": "径向clip圆半径由对角线缩至徽标尺寸，中段停留2f再淡入Slogan与网址。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M098",
+      "slug": "iridescent-orb-expand",
+      "zhName": "渐变球体破屏",
+      "enName": "Iridescent Orb Expansion",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "A",
+      "batch": 14,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 72,
+      "durationLabel": "40f / 1.33s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "悬浮柔光能量球体不断胀大直到填满画框，自然过渡进明朗清爽的浅色正片。",
+      "implementationSpec": "多层径向光晕在扩大时同步降低饱和度并向目标背景色平稳过渡。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M099",
+      "slug": "countdown-tension",
+      "zhName": "悬念倒计时引爆",
+      "enName": "Countdown Tension Ignition",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "B",
+      "batch": 20,
+      "engine": "Remotion",
+      "status": "planned",
+      "durationFrames": 90,
+      "durationLabel": "60f / 2.0s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "3-2-1 巨型数字伴随收缩细环与低频心跳微扩，在0瞬间爆开进入高潮主界面。",
+      "implementationSpec": "每个数字18f内执行弹入+细环合拢；到0时触发极短反白帧与冲击波环。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M100",
+      "slug": "brush-signature-write",
+      "zhName": "签名笔迹落款",
+      "enName": "Brush Signature Write-On",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "B",
+      "batch": 20,
+      "engine": "Canvas",
+      "status": "planned",
+      "durationFrames": 78,
+      "durationLabel": "38f / 1.27s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "visualSoul": "压感变化的流畅手写笔迹逐段绘出落款签名，为品牌或作品画下优雅句点。",
+      "implementationSpec": "Canvas沿采样点列表绘制并按速度动态映射线宽，收笔末端渐尖收锋。",
+      "sourcePath": null,
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "底场氛围层（MotionStage）",
+        "核心主体动效层"
+      ],
+      "props": [
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "editorial-sage"
+        }
+      ],
+      "moodTags": [
+        "品牌开场与叙事锚点"
+      ],
+      "avoidWhen": "按脚本情绪与画面信息密度匹配调用",
+      "antiSlopChecked": false,
+      "qaScore": 0
+    },
+    {
+      "id": "M101",
+      "slug": "letterspace-materialize",
+      "zhName": "大字距字标结晶",
+      "enName": "Letterspace Materialize",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 21,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 117,
+      "durationLabel": "117f / 3.9s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.5, 0, 0.3, 1)",
+      "visualSoul": "凌晨破晓蓝调天穹与棱角雪峰群之上，全英文大字距单线骨架字标同帧起笔、连续生长、同帧齐收；同步触发第一缕熔金晨光自最高峰尖倾泻点燃日照金山，并落定极简英文品牌铭牌。",
+      "implementationSpec": "完整a-z/0-9单线骨架字形库配合pathLength归一与零错峰同步strokeDashoffset描画；纯矢量多面体地质雪峰（阳面/阴面/锐脊）+纵向渐进日照金山遮罩+晨星渐隐+云海薄雾；定格期零抖动锁定。",
+      "sourcePath": "shots/openers/M101-letterspace-materialize/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "凌晨蓝调天穹渐变与渐隐晨星层",
+        "破晓斜射晨曦光柱与棱角多面体雪峰基底层",
+        "自峰顶向下蔓延点燃的熔金日照金山遮罩层",
+        "中景云海薄雾视差层与近景峰麓剪影层",
+        "全字符同步结晶单线字标与全英文品牌铭牌层"
+      ],
+      "props": [
+        {
+          "name": "brandWord",
+          "type": "string",
+          "defaultValue": "openmotion"
+        },
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "PROCEDURAL MOTION ARCHITECTURE"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "alpenglow-dawn"
+        }
+      ],
+      "moodTags": [
+        "破晓日照金山",
+        "全英文品牌开场",
+        "字标结晶"
+      ],
+      "avoidWhen": "信息密度极高的多栏数据对比页",
+      "antiSlopChecked": true,
+      "qaScore": 97
+    },
+    {
+      "id": "M102",
+      "slug": "magician-card-flourish",
+      "zhName": "魔术星芒飞牌定格",
+      "enName": "Magician Card Flourish",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 21,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 129,
+      "durationLabel": "129f / 4.3s",
+      "fps": 30,
+      "easingToken": "settle",
+      "curveRaw": "spring(170, 20)",
+      "visualSoul": "午夜蓝暗场上电光星芒旋转 90° 爆发冲击波纹，深蓝宝石黑曜光学密钥卡从光心弹射而出、13 圈减速自旋后零回弹硬定格，卡内 36 格精密刻度环顺势磁吸锁止，右侧全英文主标冷蓝激光线扫出。",
+      "implementationSpec": "星芒与冲击波纹独立于TrueShutterBlur；深蓝宝石多层金属质感黑卡+dot-matrix蚀刻+可动36格光学刻度环（落地18°→0°磁吸锁止）；零棕色涂鸦，全蓝调和谐高级。",
+      "sourcePath": "shots/openers/M102-magician-card-flourish/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "午夜蓝宝石暗场与聚光呼吸背光层",
+        "独立渲染的电光蓝针状旋转星芒与冲击波纹层",
+        "多子帧快门包裹的 3D 弧线自旋飞牌层",
+        "深蓝宝石黑曜通票与落地磁吸微转光学刻度环层",
+        "全英文标题排版、电光冰蓝激光细线与光脉冲层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "defaultValue": "NOW PREMIERING"
+        },
+        {
+          "name": "headlineLine1",
+          "type": "string",
+          "defaultValue": "Conjure"
+        },
+        {
+          "name": "headlineLine2",
+          "type": "string",
+          "defaultValue": "the spotlight."
+        },
+        {
+          "name": "subline",
+          "type": "string",
+          "defaultValue": "Pure vector precision, engineered for zero-jitter motion."
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "midnight-sapphire"
+        }
+      ],
+      "moodTags": [
+        "午夜蓝宝石",
+        "光学密钥卡",
+        "全英文旗舰"
+      ],
+      "avoidWhen": "需要极简静谧氛围的纯文字金句镜头",
+      "antiSlopChecked": true,
+      "qaScore": 97
+    },
+    {
+      "id": "M103",
+      "slug": "orbit-ring-title-open",
+      "zhName": "环形卡阵标题开场",
+      "enName": "Orbit Ring Title Open",
+      "category": "品牌开场与叙事锚点",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 21,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 129,
+      "durationLabel": "129f / 4.3s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "八张全英文原创程序化动效微卡（音频波形/物理曲线/仪表弧/四拍时间轴/色盘比例/几何光圈/反白排印/空间网格）以亚像素浮点 GPU 位移丝滑公转，分波柔顺唤醒，居中英文两级标题与反白马克块稳稳压场。",
+      "implementationSpec": "恒定基准宽高+纯浮点translate3d/scale消除公转卡顿；26帧柔缓入场+分波接力playStart(18+4i)+全连续渐变插值根治10%→90%跳变；双层clipPath比例同步反白。",
+      "sourcePath": "shots/openers/M103-orbit-ring-title-open/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "MotionStage 暗室呼吸底场与平滑椭圆轨道层",
+        "八张原创全英文程序化动效微卡亚像素公转层",
+        "隔离近处微卡与前景标题的径向暗色 Scrim 层",
+        "全英文两级解糊标题与双层裁切反白马克块层",
+        "OpenMotion-Cards 全英文品牌铭牌定版层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "headlineTop",
+          "type": "string",
+          "defaultValue": "ONE PROCEDURAL LIBRARY"
+        },
+        {
+          "name": "headlineMain",
+          "type": "string",
+          "defaultValue": "Motion that speaks."
+        },
+        {
+          "name": "kicker",
+          "type": "string",
+          "defaultValue": "VECTOR MOTION SYSTEM"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "amber-darkroom"
+        }
+      ],
+      "moodTags": [
+        "全英文开场",
+        "丝滑公转",
+        "程序化动效宇宙"
+      ],
+      "avoidWhen": "单一长句抒情片尾或无辅助视觉模块的内容",
+      "antiSlopChecked": true,
+      "qaScore": 97
+    },
+    {
+      "id": "M104",
+      "slug": "overhead-camera-moves",
+      "zhName": "俯拍三板巡视骤降",
+      "enName": "Overhead Tabletop Drop",
+      "category": "开场与品牌",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 22,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 132,
+      "durationLabel": "132f / 4.4s",
+      "fps": 30,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.36, 0, 0.12, 1)",
+      "visualSoul": "三块原创全英文审片板（物理校准/导演工作台/帧时遥测）平躺暗房桌面，三盏顶灯独立控光。先锁死 62° 俯拍横移巡视，再选中抬升压暗两侧，最后三通道同步骤降直落原生高清工作台海报，琥珀关键帧滑入锁死。",
+      "implementationSpec": "严守 translateX→rotateX→scale 顺序与两段分离法则；2× 布局板面缩放落桌；落定即彻底剥离 3D 透视切平为原生 2D 高清渲染（0px 抖动），9:16 独立安全区纵排海报适配。",
+      "sourcePath": "shots/openers/M104-overhead-camera-moves/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "暗房建筑审片台与发丝坐标网格层",
+        "三盏独立调光顶灯光池与体积光锥层",
+        "三块纯动态矢量审片板 3D 俯拍巡视层",
+        "着陆后原生 2D 导演工作台海报与琥珀关键帧层",
+        "OpenMotion-Cards 全英文品牌铭牌层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "defaultValue": "DIRECTOR REVIEW DESK"
+        },
+        {
+          "name": "headlineLine1",
+          "type": "string",
+          "defaultValue": "Direct the frame."
+        },
+        {
+          "name": "headlineLine2",
+          "type": "string",
+          "defaultValue": "Ship the motion."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "defaultValue": "Precision tabletop inspection dropping straight into live procedural timelines."
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "obsidian-studio"
+        }
+      ],
+      "moodTags": [
+        "俯拍巡视",
+        "三通道骤降",
+        "全英文工作台"
+      ],
+      "avoidWhen": "单一静态金句或不需要多板对比的极简片尾",
+      "antiSlopChecked": true,
+      "qaScore": 96
+    },
+    {
+      "id": "M105",
+      "slug": "stroke-segment-build",
+      "zhName": "笔画分段悬念构字",
+      "enName": "Stroke Segment Build",
+      "category": "开场与品牌",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 22,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 135,
+      "durationLabel": "135f / 4.5s",
+      "fps": 30,
+      "easingToken": "snappy",
+      "curveRaw": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "visualSoul": "异形式悬念开场：单线几何词 FORM 拆为 16 段带电极暗隙的熔金钨丝灯管，前 13 段跨字母乱序稀→密频闪盲启，经 14 帧屏息停顿后三根关键笔画踩拍闭合，瞬间电流涌流照亮建筑暗墙与湿黑曜镜面地板。",
+      "implementationSpec": "未亮段条件不渲染杜绝剧透；4% 电极暗隙与双层光学灯管辉光；墙面散射光由已亮灯管数实时驱动；定格期锁死灯管亮度保 0px 抖动，仅背景散射光做极微弱呼吸。",
+      "sourcePath": "shots/openers/M105-stroke-segment-build/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "建筑混凝土暗墙与横向钨丝散射光层",
+        "湿黑曜石地板与垂直镜像倒影层",
+        "16 段独立熔金钨丝悬念字标 FORM 层",
+        "全英文 OpenMotion-Cards 品牌铭牌层"
+      ],
+      "props": [
+        {
+          "name": "word",
+          "type": "string",
+          "defaultValue": "FORM"
+        },
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "tagline",
+          "type": "string",
+          "defaultValue": "BUILT FROM PURE GEOMETRY"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "amber-darkroom"
+        }
+      ],
+      "moodTags": [
+        "异形悬念",
+        "熔金灯丝",
+        "建筑镜面"
+      ],
+      "avoidWhen": "需要 0 秒立刻直读大标题的强口播快切场景",
+      "antiSlopChecked": true,
+      "qaScore": 97
+    },
+    {
+      "id": "M106",
+      "slug": "brand-ink-open",
+      "zhName": "暖纸活版品牌开场",
+      "enName": "Brand Ink Open",
+      "category": "开场与品牌",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 22,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 114,
+      "durationLabel": "114f / 3.8s",
+      "fps": 30,
+      "easingToken": "editorial",
+      "curveRaw": "cubic-bezier(0.2, 0.7, 0.25, 1)",
+      "visualSoul": "博物馆画册级暖棉纸活版开场：四角铅墨套准十字轻描，赤陶光学准星居中绘出后淡退，衬线字标逐字铅字落压伴随一瞬赤陶墨光，细墨菱点线展开与机械等宽副标键入，全程静谧定格在完整海报构图。",
+      "implementationSpec": "逐字落定即剥离 transform 与 blur 保持活版锐利印刷感；赤陶块状光标在定格前柔和隐退保 0px 抖动；遵循全局三拍定格不关闭规则。",
+      "sourcePath": "shots/openers/M106-brand-ink-open/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "暖棉纸纤维底场与四角印前套准标记层",
+        "赤陶光学十字准星绘入与隐退层",
+        "衬线字标逐字铅字落压与墨光基线层",
+        "菱点分隔线与等宽打字机副标层",
+        "OpenMotion-Cards 活版印记落款层"
+      ],
+      "props": [
+        {
+          "name": "wordmark",
+          "type": "string",
+          "defaultValue": "OpenMotion"
+        },
+        {
+          "name": "tagline",
+          "type": "string",
+          "defaultValue": "DESIGNED FOR MOTION. CRAFTED IN VECTOR."
+        },
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "editionLabel",
+          "type": "string",
+          "defaultValue": "ARCHIVE EDITION · NO. 06"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "terracotta-press"
+        }
+      ],
+      "moodTags": [
+        "暖纸活版",
+        "克制高级",
+        "画册品牌定版"
+      ],
+      "avoidWhen": "高能卡点炸场或暗黑赛博科技情绪段",
+      "antiSlopChecked": true,
+      "qaScore": 96
+    },
+    {
+      "id": "M107",
+      "slug": "crane-rise-reveal",
+      "zhName": "升降臂拉升揭示",
+      "enName": "Crane Rise Reveal",
+      "category": "开场与品牌",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 23,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 270,
+      "durationLabel": "270f / 4.5s",
+      "fps": 60,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.2, 0, 0.25, 1)",
+      "visualSoul": "焦点到全局的液压升降臂开场：起幅微距紧扣单行渲染任务，其余行压暗聚焦；相机沿单条减速曲线顺滑升起拉远，视野上缘逐行越线触发钴蓝洗光，页头 KPI 同期攀升，落定后追踪行翻转为 Shipped 并描画对勾。",
+      "implementationSpec": "单条 coupled craneEase 驱动对准点与 scale，transformOrigin 左上；快速前半程包 CameraMotionBlur，洗光叠层与音频外置防条带与重播；定格期卸载 transform 拍平原生 2D 保 0px 抖动，原生 60fps 与双画幅安全区适配。",
+      "sourcePath": "shots/openers/M107-crane-rise-reveal/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "瓷白清透舞台与 0.35× 视差点阵网格层",
+        "单耦合升降臂相机与动态景深阴影产品窗口层",
+        "逐行越线钴蓝洗光与状态翻转对勾动画层",
+        "OpenMotion-Cards BrandLogoSlot 与页头 KPI 层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "defaultValue": "LIVE · PROCEDURAL PIPELINE"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "defaultValue": "Render Queue"
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "defaultValue": "Vector Native · 1080p · 60 FPS · Dual Aspect"
+        },
+        {
+          "name": "kpiTarget",
+          "type": "number",
+          "defaultValue": 64800
+        },
+        {
+          "name": "kpiCaption",
+          "type": "string",
+          "defaultValue": "frames shipped today"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "porcelain-saas"
+        }
+      ],
+      "moodTags": [
+        "升降臂拉升",
+        "焦点到全局",
+        "瓷白控制台"
+      ],
+      "avoidWhen": "单一短金句或暗黑情绪大片开场",
+      "antiSlopChecked": true,
+      "qaScore": 96,
+      "impactBeatSec": 2.02
+    },
+    {
+      "id": "M108",
+      "slug": "dataviz-landscape-open",
+      "zhName": "暗场流线地景开场",
+      "enName": "Dataviz Landscape Open",
+      "category": "开场与品牌",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 23,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 270,
+      "durationLabel": "270f / 4.5s",
+      "fps": 60,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.25, 0.25, 0.42, 1)",
+      "visualSoul": "真针孔透视地景开场：11 条弧长重采样贝塞尔支流从两侧切向汇入琥珀主干，近景大虚焦流线掠过前景，中景浮现等宽节点图钉与立体胶囊，远景渐隐于地平线光晕，低空飞越减速定格配合双行衬线/无衬线主标题。",
+      "implementationSpec": "针孔透视投影 + 三层景深分离（近虚模糊层/中锐辉光层/远雾）；butt 端帽防串珠；流动脉冲在 f30=70 前平滑收束锁死保 0px 抖动；双画幅独立地平线高度与天穹安全区。",
+      "sourcePath": "shots/openers/M108-dataviz-landscape-open/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "电影青橙暗房地平线与透视点阵底场层",
+        "11 条切向支流与主干辉光真透视地景层",
+        "远到近排序的等宽节点图钉与近景大虚焦层",
+        "天穹编辑排版标题与 BrandLogoSlot 层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "kicker",
+          "type": "string",
+          "defaultValue": "PROCEDURAL PIPELINE"
+        },
+        {
+          "name": "headlineLine1",
+          "type": "string",
+          "defaultValue": "Every stream,"
+        },
+        {
+          "name": "headlineLine2",
+          "type": "string",
+          "defaultValue": "one signal."
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "cinema-teal-amber"
+        }
+      ],
+      "moodTags": [
+        "暗场地景",
+        "真透视流线",
+        "电影青橙"
+      ],
+      "avoidWhen": "亮场办公 SaaS 功能演示或需要首帧白底可读的口播",
+      "antiSlopChecked": true,
+      "qaScore": 96,
+      "impactBeatSec": 1.9
+    },
+    {
+      "id": "M109",
+      "slug": "fracture",
+      "zhName": "三维碎裂重聚定版",
+      "enName": "Fracture Reassemble",
+      "category": "开场与品牌",
+      "categoryDir": "openers",
+      "tier": "S",
+      "batch": 23,
+      "engine": "Shotcraft",
+      "status": "shipped",
+      "durationFrames": 252,
+      "durationLabel": "252f / 4.2s",
+      "fps": 60,
+      "easingToken": "cinema",
+      "curveRaw": "cubic-bezier(0.42, 0, 0.3, 1)",
+      "visualSoul": "5×5 午夜蓝宝石立体瓦片从三维混沌态按曼哈顿距离中心波纹逐圈磁吸归位，落座伴随 ±2.5° 机械咔哒小摆与朝向明暗；拼齐后无缝切换原生 2D 蚀刻网格巨石海报，字标落定定格不炸散。",
+      "implementationSpec": "mulberry32(909) 确定性三维姿态 + 曼哈顿中心波纹；飞行段包 CameraMotionBlur，音频外置；t>=0.53 无缝卸除 3D perspective 切平原生 2D 渲染保证 0px 抖动，文案严格避开横向瓦片拼缝。",
+      "sourcePath": "shots/openers/M109-fracture/Shot.tsx",
+      "aspects": [
+        "16x9",
+        "9x16"
+      ],
+      "supportsTransparent": false,
+      "layers": [
+        "午夜蓝宝石环境背光底场层",
+        "25 块 3D 朝向明暗瓷砖曼哈顿波纹聚合层",
+        "无缝原生 2D 蚀刻网格与地平线弧巨石海报层",
+        "Row 2 安全区主标题与 BrandLogoSlot 落款层"
+      ],
+      "props": [
+        {
+          "name": "brandName",
+          "type": "string",
+          "defaultValue": "OpenMotion-Cards"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "defaultValue": "INTRODUCING"
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "defaultValue": "Order from chaos."
+        },
+        {
+          "name": "editionLabel",
+          "type": "string",
+          "defaultValue": "MONOLITH EDITION · NO. 09"
+        },
+        {
+          "name": "palette",
+          "type": "PaletteName",
+          "defaultValue": "midnight-sapphire"
+        }
+      ],
+      "moodTags": [
+        "三维聚合",
+        "磁吸波纹",
+        "午夜蓝宝石"
+      ],
+      "avoidWhen": "轻柔散文抒情或需要极简无边框纯白底的开场",
+      "antiSlopChecked": true,
+      "qaScore": 96,
+      "impactBeatSec": 1.8
+    }
+  ]
+}

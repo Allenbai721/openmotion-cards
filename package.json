@@ -1,0 +1,36 @@
+{
+  "name": "openmotion-cards",
+  "version": "1.0.0",
+  "description": "Open-source Remotion procedural motion cards & AI Skill built on 100 curated viral motion terms, physics tokens, Anti-Slop rules, and automated 5-frame QA gates.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.mjs",
+    "gen:sfx": "node scripts/gen-sfx.mjs",
+    "new:shot": "tsx scripts/new-shot.mjs",
+    "qa:frames": "tsx scripts/qa-frames.mjs",
+    "qa:jitter": "tsx scripts/qa-jitter.mjs",
+    "render:previews": "tsx scripts/render-previews.mjs",
+    "workbench": "node scripts/serve-workbench.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "@remotion/fonts": "^4.0.290",
+    "@remotion/motion-blur": "^4.0.290",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.290",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

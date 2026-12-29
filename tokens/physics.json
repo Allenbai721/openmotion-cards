@@ -1,0 +1,85 @@
+{
+  "editorial": {
+    "id": "editorial",
+    "label": "杂志快出慢稳",
+    "type": "bezier",
+    "bezier": [0.16, 1, 0.3, 1],
+    "token": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "desc": "最百搭高级曲线：遮罩文字升起、窗口落座首选，干脆利落不拖沓。"
+  },
+  "snappy": {
+    "id": "snappy",
+    "label": "利落UI滑移",
+    "type": "bezier",
+    "bezier": [0.22, 1, 0.36, 1],
+    "token": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "desc": "高光扫过、下划线推进与卡片入场万金油，极少出错。"
+  },
+  "apple": {
+    "id": "apple",
+    "label": "Apple 阻尼弹簧",
+    "type": "spring",
+    "stiffness": 280,
+    "damping": 26,
+    "token": "spring(280, 26)",
+    "desc": "几乎无过冲的高阻尼质感，适合灵动岛形变、抽屉吸附与共享元素飞跃。"
+  },
+  "jelly": {
+    "id": "jelly",
+    "label": "弹性果冻过冲",
+    "type": "spring",
+    "stiffness": 320,
+    "damping": 15,
+    "token": "spring(320, 15)",
+    "desc": "带明显回弹能量感，专供轻巧徽章、贴纸与情绪爆点小元素。"
+  },
+  "whip": {
+    "id": "whip",
+    "label": "甩镜极速转场",
+    "type": "bezier",
+    "bezier": [0.87, 0, 0.13, 1],
+    "token": "cubic-bezier(0.87, 0, 0.13, 1)",
+    "desc": "两头极缓中段极速炸裂，最适合甩镜转场与空间穿越峰值帧。"
+  },
+  "anticipation": {
+    "id": "anticipation",
+    "label": "蓄力发射回拉",
+    "type": "bezier",
+    "bezier": [0.36, 0, 0.66, -0.56],
+    "token": "cubic-bezier(0.36, 0, 0.66, -0.56)",
+    "desc": "先向反向回缩蓄力再爆发冲出，模拟肌肉张力与物理发力。"
+  },
+  "backout": {
+    "id": "backout",
+    "label": "轻盈弹回落位",
+    "type": "bezier",
+    "bezier": [0.34, 1.56, 0.64, 1],
+    "token": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "desc": "比弹簧更可控的固定比例过冲曲线，适合单次弹窗与气泡弹出。"
+  },
+  "cinema": {
+    "id": "cinema",
+    "label": "电影缓推运镜",
+    "type": "bezier",
+    "bezier": [0.32, 0.72, 0, 1],
+    "token": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "desc": "长镜头推拉、景深焦点切换与 SaaS 界面慢摇的经典电影曲线。"
+  },
+  "settle": {
+    "id": "settle",
+    "label": "重物轻过冲落定",
+    "type": "spring",
+    "stiffness": 170,
+    "damping": 20,
+    "token": "spring(170, 20)",
+    "desc": "约 2.3% 的一次轻过冲后稳稳落定，给窗口、卡片、主标题以“有重量”的落座感。"
+  },
+  "exit": {
+    "id": "exit",
+    "label": "加速离场",
+    "type": "bezier",
+    "bezier": [0.7, 0, 0.84, 0],
+    "token": "cubic-bezier(0.7, 0, 0.84, 0)",
+    "desc": "强 ease-in：起步慢、越走越快，专供遮罩回收、甩出画外等退场动作，替代淡出。"
+  }
+}

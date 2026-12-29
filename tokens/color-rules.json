@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "description": "openmotion-cards 双色 / 三色 / 四色 / 五色规则化配色与抗压缩契约",
+  "antiCompressionRules": {
+    "banPureBlackBg": true,
+    "bannedHexBg": ["#000000", "#000"],
+    "maxAccentAreaPctDefault": 10,
+    "maxColorSeriesAreaPct": 20,
+    "surfaceElevationRule": "优先使用明暗台阶与 1px hairline 细边框区分层级，减少厚重模糊阴影",
+    "contrastNote": "暗场聚光镜头优先搭配高反差亮瓷主角卡（heroSurface），让光束打在卡面上瞬间通透跳出"
+  },
+  "tiers": [
+    {
+      "count": 2,
+      "name": "双色极简冲击",
+      "ratioRule": "90% 主底板 / 10% 对撞字标或主角块",
+      "maxAccentAreaPct": 15,
+      "bestFor": ["短金句定版", "品牌 Logo 落款", "开场极简宣言"],
+      "avoidWhen": ["需要同时展示超过 2 组分类数据或状态灯"],
+      "recommendedPalettes": ["mono-carbon", "swiss-paper", "cobalt-poster"]
+    },
+    {
+      "count": 3,
+      "name": "三色商业主力",
+      "ratioRule": "60% 底场 / 30% 主体表面与文字 / 10% 唯一高亮锚点",
+      "maxAccentAreaPct": 10,
+      "bestFor": ["聚光灯单主角开场", "产品核心卖点", "图文封面首屏"],
+      "avoidWhen": ["需要区分多条并列折线或 3 个以上业务状态"],
+      "recommendedPalettes": ["amber-darkroom", "obsidian-studio", "editorial-sage", "terracotta-press"]
+    },
+    {
+      "count": 4,
+      "name": "四色双轨拆解",
+      "ratioRule": "60% 底场 / 25% 卡片与文字 / 10% 主强调 / 5% 辅助对比色",
+      "maxAccentAreaPct": 15,
+      "bestFor": ["前后效果对比", "A/B 方案 PK", "SaaS 工作流交互演示"],
+      "avoidWhen": ["单句抒情金句或极简封面（易显杂乱）"],
+      "recommendedPalettes": ["electric-contrast", "cinema-teal-amber", "porcelain-saas"]
+    },
+    {
+      "count": 5,
+      "name": "五色专业看板",
+      "ratioRule": "55% 稳定底场 / 20% 卡片与文字 / 25% 以内五档防撞数据色阶",
+      "maxAccentAreaPct": 20,
+      "bestFor": ["多维数据复盘", "季度趋势图表", "实时业务监控大屏"],
+      "avoidWhen": ["只有 1 个核心卖点或主打情绪张力的开场"],
+      "recommendedPalettes": ["studio-analytics-light", "studio-analytics-dark"]
+    }
+  ],
+  "categoryDefaults": {
+    "typography": { "tierCount": 2, "palette": "swiss-paper" },
+    "openers": { "tierCount": 2, "palette": "mono-carbon" },
+    "lighting": { "tierCount": 3, "palette": "amber-darkroom" },
+    "camera": { "tierCount": 3, "palette": "obsidian-studio" },
+    "rhythm": { "tierCount": 3, "palette": "amber-darkroom" },
+    "depth": { "tierCount": 3, "palette": "obsidian-studio" },
+    "ui-spring": { "tierCount": 3, "palette": "editorial-sage" },
+    "product-demo": { "tierCount": 4, "palette": "porcelain-saas" },
+    "generative": { "tierCount": 4, "palette": "cinema-teal-amber" },
+    "dataviz": { "tierCount": 5, "palette": "studio-analytics-light" }
+  }
+}
